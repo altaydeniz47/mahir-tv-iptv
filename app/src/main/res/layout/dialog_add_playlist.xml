@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#12141E"
+    android:padding="16dp">
+
+    <!-- Sabit Üst Başlık -->
+    <TextView
+        android:id="@+id/txtAddPlaylistTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Oynatma Listesi Ekle"
+        android:textColor="#FFFFFF"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="3dp"/>
+
+    <TextView
+        android:id="@+id/txtAddPlaylistSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bağlantı türünü seçin ve panel bilgilerinizi girin."
+        android:textColor="#9AA4B8"
+        android:textSize="12sp"
+        android:layout_marginBottom="10dp"/>
+
+    <!-- Orta Kaydırılabilir Alan (Telefonlarda ve klavye açıldığında sadece burası kayar) -->
+    <ScrollView
+        android:id="@+id/scrollAddPlaylistBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:fadeScrollbars="false">
+
+        <LinearLayout
+            android:id="@+id/layoutContentSplit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingBottom="6dp">
+
+            <LinearLayout
+                android:id="@+id/layoutInfoPanel"
+                android:layout_width="0dp"
+                android:layout_weight="0.95"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:layout_marginEnd="12dp"
+                android:background="#171B2B">
+
+                <TextView
+                    android:id="@+id/txtInfoPanelTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ℹ️ Bilgilendirme &amp; Yasal Uyarı"
+                    android:textColor="#00E5FF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp"/>
+
+                <TextView
+                    android:id="@+id/txtTabGuide"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="M3U veya M3U8 oynatma listesi bağlantınızı girin."
+                    android:textColor="#E2E8F0"
+                    android:textSize="12.5sp"
+                    android:lineSpacingExtra="3dp"
+                    android:layout_marginBottom="10dp"/>
+
+                <TextView
+                    android:id="@+id/txtLegalDisclaimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Mahir IPTV Player yalnızca gelişmiş bir medya oynatıcıdır. Uygulama içerisinde hiçbir hazır kanal, film, dizi veya yasa dışı yayın kaynağı bulunmaz. Yalnızca kendi yasal yayın sağlayıcınızdan edindiğiniz oynatma listelerini ekleyerek izleyebilirsiniz. Gizlilik politikamız gereği panel bilgileriniz yalnızca cihazınızda güvenle saklanır ve üçüncü taraflarla paylaşılmaz."
+                    android:textColor="#9AA4B8"
+                    android:textSize="11.5sp"
+                    android:lineSpacingExtra="3dp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutFormPanel"
+                android:layout_width="0dp"
+                android:layout_weight="1.35"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:id="@+id/btnTabM3u"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="🔗 M3U"
+                        android:gravity="center"
+                        android:padding="9dp"
+                        android:background="#181C2C"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:clickable="true"
+                        android:focusable="true"/>
+
+                    <TextView
+                        android:id="@+id/btnTabXtream"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="💎 Xtream"
+                        android:gravity="center"
+                        android:padding="9dp"
+                        android:background="#181C2C"
+                        android:textColor="#FFFFFF"
+                        android:layout_marginStart="6dp"
+                        android:clickable="true"
+                        android:focusable="true"/>
+
+                    <TextView
+                        android:id="@+id/btnTabStalker"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="📡 Stalker"
+                        android:gravity="center"
+                        android:padding="9dp"
+                        android:background="#181C2C"
+                        android:textColor="#FFFFFF"
+                        android:layout_marginStart="6dp"
+                        android:clickable="true"
+                        android:focusable="true"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layoutM3uFields"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <EditText
+                        android:id="@+id/inputPlaylistUrl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="URL (m3u, m3u8)*"
+                        android:textColorHint="#7F8A9E"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:background="#181C2C"
+                        android:inputType="textUri"
+                        android:padding="11dp"
+                        android:layout_marginBottom="8dp"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layoutXtreamFields"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <EditText
+                        android:id="@+id/inputXtreamUrl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Sunucu Linki / URL* (ör: http://sunucu.com:8080)"
+                        android:textColorHint="#7F8A9E"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:background="#181C2C"
+                        android:inputType="textUri"
+                        android:padding="11dp"
+                        android:layout_marginBottom="8dp"/>
+
+                    <EditText
+                        android:id="@+id/inputXtreamUser"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Kullanıcı Adı*"
+                        android:textColorHint="#7F8A9E"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:background="#181C2C"
+                        android:padding="11dp"
+                        android:layout_marginBottom="8dp"/>
+
+                    <EditText
+                        android:id="@+id/inputXtreamPass"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Şifre*"
+                        android:textColorHint="#7F8A9E"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:background="#181C2C"
+                        android:inputType="textPassword"
+                        android:padding="11dp"
+                        android:layout_marginBottom="8dp"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layoutStalkerFields"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <EditText
+                        android:id="@+id/inputStalkerUrl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Portal URL (ör: http://adres:8080/c)*"
+                        android:textColorHint="#7F8A9E"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:background="#181C2C"
+                        android:inputType="textUri"
+                        android:padding="11dp"
+                        android:layout_marginBottom="8dp"/>
+
+                    <EditText
+                        android:id="@+id/inputStalkerMac"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="MAC Adresi* (ör: 00:1A:79:00:00:00)"
+                        android:textColorHint="#7F8A9E"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:background="#181C2C"
+                        android:inputType="text"
+                        android:padding="11dp"
+                        android:layout_marginBottom="8dp"/>
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/inputPlaylistName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Başlık (İsteğe bağlı)"
+                    android:textColorHint="#7F8A9E"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:background="#181C2C"
+                    android:padding="11dp"
+                    android:layout_marginBottom="4dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Alt Sabit Buton Çubuğu (Kaydırmadan her zaman görünür) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#26FFFFFF"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="10dp"/>
+
+    <LinearLayout
+        android:id="@+id/layoutBottomActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/btnQrAddPlaylist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📱 QR ile Telefondan Ekle"
+            android:textColor="#00E5FF"
+            android:textSize="13sp"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1"/>
+
+        <TextView
+            android:id="@+id/btnCancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="İPTAL"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:paddingHorizontal="18dp"
+            android:paddingVertical="10dp"
+            android:textStyle="bold"
+            android:layout_marginStart="8dp"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:id="@+id/btnAddPlaylist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="EKLE"
+            android:textColor="#00E5FF"
+            android:textSize="14sp"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="10dp"
+            android:textStyle="bold"
+            android:layout_marginStart="8dp"
+            android:clickable="true"
+            android:focusable="true"/>
+    </LinearLayout>
+</LinearLayout>

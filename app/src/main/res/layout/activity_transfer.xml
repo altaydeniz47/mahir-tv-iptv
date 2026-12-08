@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="#0F111A"
+    android:padding="12dp">
+
+    <!-- SOL TARAF: PANEL SEÇİM LİSTESİ -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@drawable/bg_column_frame"
+        android:padding="14dp"
+        android:layout_marginEnd="6dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📤 Gönderilecek Paneller"
+            android:textColor="#FF9800"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="10dp"/>
+
+        <CheckBox
+            android:id="@+id/checkSelectAll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=" Tümünü Seç"
+            android:textColor="#FFFFFF"
+            android:buttonTint="#00E5FF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_tv_button_selector"
+            android:padding="8dp"
+            android:layout_marginBottom="8dp"
+            android:focusable="true"
+            android:clickable="true"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewTransferPanels"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:focusable="false"
+            android:descendantFocusability="afterDescendants"
+            android:clipToPadding="false"/>
+    </LinearLayout>
+
+    <!-- SAĞ TARAF: AĞ BİLGİLERİ, PANEL VE APK/DOSYA GÖNDERME -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="match_parent"
+        android:layout_marginStart="6dp"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- KUTU 1: BU CİHAZIN BİLGİLERİ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_column_frame"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:gravity="center"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bu Cihazın Ağ Adresi"
+                    android:textColor="#AAAAAA"
+                    android:textSize="13sp"/>
+
+                <TextView
+                    android:id="@+id/txtMyIpAddress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Yükleniyor..."
+                    android:textColor="#00E5FF"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="2dp"/>
+
+                <TextView
+                    android:id="@+id/txtServerStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🟢 Bağlantı Bekleniyor..."
+                    android:textColor="#4CAF50"
+                    android:textSize="13sp"
+                    android:layout_marginTop="4dp"/>
+            </LinearLayout>
+
+            <!-- KUTU 2: GÖNDERİCİ VE APK/DOSYA ALANI -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_column_frame"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Alıcı Cihaz IP Adresi"
+                    android:textColor="#AAAAAA"
+                    android:textSize="13sp"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/editTargetIp"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_column_frame"
+                    android:hint="Alıcı IP (Örn: 192.168.1.55)"
+                    android:textColorHint="#777777"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:gravity="center"
+                    android:inputType="textUri"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:padding="6dp"
+                    android:layout_marginBottom="10dp"/>
+
+                <Button
+                    android:id="@+id/btnSendPanels"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:text="🚀 SEÇİLİ PANELLERİ GÖNDER"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/bg_tv_button_selector"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:layout_marginBottom="10dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnSendFile"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="46dp"
+                        android:layout_marginEnd="6dp"
+                        android:text="📦 APK / DOSYA GÖNDER"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_tv_button_selector"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold"
+                        android:focusable="true"
+                        android:clickable="true"/>
+
+                    <Button
+                        android:id="@+id/btnReceivedFiles"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="46dp"
+                        android:layout_marginStart="6dp"
+                        android:text="📂 GELEN DOSYALAR"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_tv_button_selector"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold"
+                        android:focusable="true"
+                        android:clickable="true"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

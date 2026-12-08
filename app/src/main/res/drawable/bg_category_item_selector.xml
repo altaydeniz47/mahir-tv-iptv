@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Telefonda Üzerine Basılı Tutulduğunda (Dokunulduğunda) -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#1A1E2E" />
+            <stroke android:width="3dp" android:color="#00E5FF" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+    <!-- Kanal veya Kategori Seçili Kaldığında (Hafızaya alındığında) -->
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#1A1E2E" />
+            <stroke android:width="3dp" android:color="#00E5FF" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+    <!-- TV Kumandası ile Üzerine Gelindiğinde (Focus) -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#1A1E2E" />
+            <stroke android:width="3dp" android:color="#00E5FF" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+    <!-- Normal Durum (Şık lacivert/gri statik çerçeve) -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#161925" />
+            <stroke android:width="1.5dp" android:color="#2C3148" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+</selector>

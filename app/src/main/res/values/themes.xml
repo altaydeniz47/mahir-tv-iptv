@@ -1,0 +1,27 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Ana Uygulama Teması -->
+    <style name="Theme.Proje2" parent="Theme.AppCompat.Light.NoActionBar">
+
+        <!-- ======================================================= -->
+        <!-- TV KUMANDA VE ODAK (FOCUS) OTOMATİK AYARLARI            -->
+        <!-- ======================================================= -->
+        <item name="buttonStyle">@style/TvGlobalButtonStyle</item>
+        <item name="android:textViewStyle">@style/TvGlobalTextViewStyle</item>
+        <!-- ======================================================= -->
+
+    </style>
+
+    <!-- Tüm Butonlar İçin Otomatik TV Stili -->
+    <style name="TvGlobalButtonStyle" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_tv_button_selector</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <!-- Buton Gibi Kullanılan Tıklanabilir TextView'lar İçin TV Stili -->
+    <style name="TvGlobalTextViewStyle" parent="Widget.AppCompat.TextView">
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+    </style>
+</resources>

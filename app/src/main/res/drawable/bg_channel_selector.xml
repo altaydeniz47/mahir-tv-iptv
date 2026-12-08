@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Üzerine Gelindiğinde (Focus) veya Basıldığında / Seçildiğinde (Pressed / Selected) -->
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="#2A2E43" /> <!-- Hafif açık koyu zemin -->
+            <stroke android:width="2.5dp" android:color="#FFD700" /> <!-- Parlak Sarı Çerçeve -->
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+
+    <item android:state_pressed="true">
+        <shape>
+            <solid android:color="#2A2E43" />
+            <stroke android:width="2.5dp" android:color="#FFD700" /> <!-- Parlak Sarı Çerçeve -->
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+
+    <item android:state_selected="true">
+        <shape>
+            <solid android:color="#2A2E43" />
+            <stroke android:width="2.5dp" android:color="#FFD700" /> <!-- Parlak Sarı Çerçeve -->
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+
+    <!-- Normal Durum -->
+    <item>
+        <shape>
+            <solid android:color="#181B2A" />
+            <stroke android:width="1dp" android:color="#252A3F" />
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+</selector>

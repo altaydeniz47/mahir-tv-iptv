@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Odaklanıldığında veya dokunulduğunda (Mavi Çerçeve) -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#181B2A" />
+            <stroke android:width="3dp" android:color="#00E5FF" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#181B2A" />
+            <stroke android:width="3dp" android:color="#00E5FF" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <!-- Normal durum (Odak yokken sarı çizgi çıkmaz, sadece koyu arka plan görünür) -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#181B2A" />
+            <stroke android:width="0dp" android:color="@android:color/transparent" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</selector>

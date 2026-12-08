@@ -1,0 +1,41 @@
+package com.example.proje2
+
+import android.os.Bundle
+import android.widget.Button
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+
+class `PanelManagementActivity.bak` : AppCompatActivity() {
+
+    private var recyclerViewPanels: RecyclerView? = null
+    private val playlistList = mutableListOf<Playlist>()
+    private lateinit var dbHelper: DatabaseHelper
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_panel_management)
+
+        dbHelper = DatabaseHelper.getInstance(this)
+
+        recyclerViewPanels = findViewById(R.id.recyclerViewPanels) ?: findViewById(R.id.recyclerView)
+        recyclerViewPanels?.layoutManager = LinearLayoutManager(this)
+
+        val btnAddPanel = findViewById<Button>(R.id.btnAddPanel)
+        btnAddPanel?.setOnClickListener {
+            showAddPanelDialog()
+        }
+
+        loadPlaylists()
+    }
+
+    private fun loadPlaylists() {
+        playlistList.clear()
+        playlistList.addAll(dbHelper.getAllPlaylists())
+    }
+
+    private fun showAddPanelDialog() {
+        Toast.makeText(this, "Panel Ekleme İletişim Kutusu Açılıyor...", Toast.LENGTH_SHORT).show()
+    }
+}

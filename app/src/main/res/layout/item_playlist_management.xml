@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_tv_button_selector"
+    android:focusable="true"
+    android:clickable="true"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp"
+    android:gravity="center_vertical">
+
+    <!-- Sol Taraf: Liste Bilgileri ve İstatistikler -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtPlaylistName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Oynatma Listesi Adı"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="6dp">
+
+            <TextView
+                android:id="@+id/txtLiveCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📺 0 Kanal"
+                android:textColor="#00E5FF"
+                android:textSize="11sp"
+                android:layout_marginEnd="12dp" />
+
+            <TextView
+                android:id="@+id/txtMovieCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🎬 0 Film"
+                android:textColor="#D2A44B"
+                android:textSize="11sp"
+                android:layout_marginEnd="12dp" />
+
+            <TextView
+                android:id="@+id/txtSeriesCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🍿 0 Dizi"
+                android:textColor="#4CAF50"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Sağ Taraf: Yönetim Butonları -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnRefreshPlaylist"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_tv_button_selector"
+            android:focusable="true"
+            android:clickable="true"
+            android:src="@android:drawable/ic_popup_sync"
+            app:tint="#00E5FF"
+            android:contentDescription="Güncelle" />
+
+        <ImageButton
+            android:id="@+id/btnEditPlaylist"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_tv_button_selector"
+            android:focusable="true"
+            android:clickable="true"
+            android:src="@android:drawable/ic_menu_edit"
+            app:tint="#D2A44B"
+            android:contentDescription="Düzenle" />
+
+        <ImageButton
+            android:id="@+id/btnDeletePlaylist"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_tv_button_selector"
+            android:focusable="true"
+            android:clickable="true"
+            android:src="@android:drawable/ic_menu_delete"
+            app:tint="#FF5252"
+            android:contentDescription="Sil" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/bg_category_item_selector"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:clickable="true"
+    android:descendantFocusability="blocksDescendants">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <CheckBox
+            android:id="@+id/cbPanelActive"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:buttonTint="#00E5FF"
+            android:layout_marginEnd="8dp"
+            android:focusable="false"
+            android:clickable="false" />
+
+        <TextView
+            android:id="@+id/txtPanelName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Canlı TV &amp; VOD Paneli"
+            android:textColor="#00E5FF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtExpiryDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Bitiş: 31.12.2026"
+            android:textColor="#FF9800"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtPanelUrl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:ellipsize="middle"
+        android:singleLine="true"
+        android:text="http://example.com:8080/get.php?username=...&amp;password=..."
+        android:textColor="#AAAAAA"
+        android:textSize="13sp"
+        android:layout_marginStart="32dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_marginStart="32dp">
+
+        <TextView
+            android:id="@+id/txtUserCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Aktif Bağlantı: 1 / 5"
+            android:textColor="#4CAF50"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnTest"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#2C3148"
+            android:text="Test Et"
+            android:textColor="#00E5FF"
+            android:textSize="11sp"
+            android:focusable="false"
+            android:clickable="false" />
+
+        <Button
+            android:id="@+id/btnSingleUpdate"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#2C3148"
+            android:text="Güncelle"
+            android:textColor="#00E5FF"
+            android:textSize="11sp"
+            android:focusable="false"
+            android:clickable="false" />
+
+        <Button
+            android:id="@+id/btnCopy"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#2C3148"
+            android:text="Kopyala"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:focusable="false"
+            android:clickable="false" />
+
+        <Button
+            android:id="@+id/btnEdit"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#2C3148"
+            android:text="Düzenle"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:focusable="false"
+            android:clickable="false" />
+
+        <Button
+            android:id="@+id/btnDelete"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:backgroundTint="#B71C1C"
+            android:text="Sil"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:focusable="false"
+            android:clickable="false" />
+    </LinearLayout>
+</LinearLayout>

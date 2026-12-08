@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 1. Seçili Kanal Durumu (Tıkladıktan sonra mavi çerçevenin SABİT kalması için) -->
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#2A2A2A" />
+            <stroke android:width="2dp" android:color="#00BCD4" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+    <!-- 2. TV Kumandası ile Üzerine Gelindiğinde (Odaklanma Durumu) -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#2A2A2A" />
+            <stroke android:width="2dp" android:color="#00BCD4" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+    <!-- 3. Dokunmatik Ekranda Üzerine Basıldığında -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#2A2A2A" />
+            <stroke android:width="2dp" android:color="#00BCD4" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+    <!-- 4. Normal Durum (Seçili değilken) -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+</selector>

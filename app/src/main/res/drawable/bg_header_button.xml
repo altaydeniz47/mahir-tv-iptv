@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 1. TV Kumandası ile üzerine gelindiğinde (Focus) mavi parlayan çerçeve -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#3300E5FF" /> <!-- Hafif şeffaf mavi dolgu -->
+            <stroke android:width="3dp" android:color="#00E5FF" /> <!-- Canlı parlak mavi çerçeve -->
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+
+    <!-- 2. Cep telefonunda parmakla dokunulduğunda / basıldığında (Pressed) -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#3300E5FF" />
+            <stroke android:width="3dp" android:color="#00E5FF" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+
+    <!-- 3. Normal Durum (Boşta iken) -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#161925" />
+            <stroke android:width="1dp" android:color="#333333" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</selector>

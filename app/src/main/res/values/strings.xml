@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">proje2</string>
+    <string name="iptv_player">IPTV PLAYER</string>
+    <string name="m3u_button">M3U Playlist ile Ekle</string>
+    <string name="xtream_button">Xtream Codes API</string>
+    <string name="stalker_button">Stalker Portal (MAC)</string>
+</resources>

@@ -1,0 +1,41 @@
+package com.example.proje2
+
+import android.app.Dialog
+import android.content.Context
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+
+class `PanelManagementDialog.bak`(
+    context: Context,
+    private val onPlaylistAdded: () -> Unit
+) : Dialog(context) {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.dialog_playlists)
+
+        val editName = findViewById<EditText>(R.id.editName) ?: findViewById(R.id.edtPlaylistName)
+        val editUrl = findViewById<EditText>(R.id.editUrl) ?: findViewById(R.id.edtPlaylistUrl)
+        val btnSave = findViewById<Button>(R.id.btnSave) ?: findViewById(R.id.btnSavePlaylist)
+
+        btnSave?.setOnClickListener {
+            val name = editName?.text?.toString()?.trim() ?: ""
+            val url = editUrl?.text?.toString()?.trim() ?: ""
+
+            if (name.isNotEmpty() && url.isNotEmpty()) {
+                val dbHelper = DatabaseHelper.getInstance(context)
+                val playlist = Playlist(
+                    name = name,
+                    type = "M3U",
+                    urlOrPath = url
+                )
+                onPlaylistAdded()
+                dismiss()
+            } else {
+                Toast.makeText(context, "Lütfen tüm alanları doldurun", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}

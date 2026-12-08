@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Butona odaklanıldığında (Focus durumunda) görünecek mavi çerçeveli arka plan -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#404040" /> <!-- İçi hafif gri -->
+            <stroke android:width="3dp" android:color="#007BFF" /> <!-- Mavi çerçeve -->
+            <corners android:radius="8dp" /> <!-- Köşeleri yuvarlatma -->
+        </shape>
+    </item>
+
+    <!-- Butonun normal (odaklanılmamış) durumu -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" /> <!-- İçi şeffaf -->
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</selector>

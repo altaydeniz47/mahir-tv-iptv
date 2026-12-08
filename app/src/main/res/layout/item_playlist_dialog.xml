@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#2C2C2C"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp">
+
+    <!-- Aktif/Pasif Kutucuğu -->
+    <CheckBox
+        android:id="@+id/cbPlaylistActive"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:buttonTint="#FF9800"
+        android:layout_marginEnd="8dp"/>
+
+    <!-- Oynatma Listesi Bilgileri -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvPlaylistName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Panel Adı"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvPlaylistInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ID: 1"
+            android:textColor="#AAAAAA"
+            android:textSize="12sp"
+            android:layout_marginTop="2dp"/>
+    </LinearLayout>
+
+    <!-- Yenile Butonu -->
+    <ImageButton
+        android:id="@+id/btnRefreshPlaylist"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@android:drawable/ic_menu_rotate"
+        android:tint="#4CAF50"
+        android:contentDescription="Yenile"/>
+
+    <!-- Düzenle Butonu -->
+    <ImageButton
+        android:id="@+id/btnEditPlaylist"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@android:drawable/ic_menu_edit"
+        android:tint="#FFC107"
+        android:contentDescription="Düzenle"/>
+
+    <!-- Sil Butonu -->
+    <ImageButton
+        android:id="@+id/btnDeletePlaylist"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        background="?attr/selectableItemBackgroundBorderless"
+        android:src="@android:drawable/ic_menu_delete"
+        android:tint="#F44336"
+        android:contentDescription="Sil"/>
+
+</LinearLayout>

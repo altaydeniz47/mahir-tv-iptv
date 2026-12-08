@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.proje2">
+
+    <!-- 🌟 TRANSFER İÇİN GEREKLİ İNTERNET VE AĞ İZİNLERİ 🌟 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- 🌟 SESLİ ARAMA İZNİ 🌟 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- 🌟 CİHAZ AÇILIŞINDA OTOMATİK BAŞLATMA İZNİ 🌟 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- 🌟 VİDEO OYNATICI EKRANININ UYANIK KALMASI İÇİN 🌟 -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- 🌟 MODERN ANDROID (14 / 15 / 16+) SÜRÜMLERİ İÇİN SERVİS İZİNLERİ 🌟 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- 🌟 ANDROID TV VE MİKROFONSUZ CİHAZLARLA TAM UYUMLULUK 🌟 -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- 🌟 HARİCİ OYNATICILAR, SESLİ ARAMA VE YÜKLÜ UYGULAMALARIN (APK) GÖRÜNMESİ İÇİN QUERIES İZNİ 🌟 -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.action.VOICE_SEARCH_HANDS_FREE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="video/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="http" android:mimeType="video/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" android:mimeType="video/*" />
+        </intent>
+        <package android:name="org.videolan.vlc" />
+        <package android:name="com.mxtech.videoplayer.ad" />
+        <package android:name="com.mxtech.videoplayer.pro" />
+        <package android:name="org.courville.nova" />
+        <package android:name="com.brouken.player" />
+        <package android:name="org.xbmc.kodi" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:banner="@drawable/tv_banner"
+        android:label="Mahir IPTV Player"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.NoActionBar"
+        android:usesCleartextTraffic="true">
+
+        <!-- ANA EKRAN (Uygulamanın Açılış Sayfası) -->
+        <activity
+            android:name=".DashboardActivity"
+            android:screenOrientation="landscape"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- DİĞER TÜM EKRANLAR (KESİN YATAY MODA ZORLANDI) -->
+        <activity android:name=".MainActivity" android:screenOrientation="landscape" android:exported="false" />
+        <activity android:name=".SportsActivity" android:screenOrientation="landscape" android:exported="false" />
+        <activity android:name=".YouTubeMusicActivity" android:screenOrientation="landscape" android:exported="false" />
+        <receiver android:name=".SportsReminderReceiver" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:screenOrientation="landscape" android:exported="false" />
+        <activity android:name=".TransferActivity" android:screenOrientation="landscape" android:exported="false" />
+        <activity
+            android:name=".PlayerActivity"
+            android:screenOrientation="landscape"
+            android:exported="false"
+            android:supportsPictureInPicture="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden" />
+        <activity android:name=".SeriesDetailActivity" android:screenOrientation="landscape" android:exported="false" />
+
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 🌟 TELEFON VE TV'Yİ HABERLEŞTİREN ARKA PLAN SERVİSİ 🌟 -->
+        <service
+            android:name=".TransferBackgroundService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+        <activity
+            android:name=".PanelUpdateActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name=".MultiViewActivity"
+            android:screenOrientation="sensorLandscape"
+            android:exported="false" />
+
+        <activity
+            android:name=".PlayerSettingsActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name=".EpgGuideActivity"
+            android:screenOrientation="sensorLandscape"
+            android:exported="false" />
+
+
+        <!-- 🌟 APK KURULUMU VE DOSYA PAYLAŞIMI İÇİN FILEPROVIDER 🌟 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+</manifest>

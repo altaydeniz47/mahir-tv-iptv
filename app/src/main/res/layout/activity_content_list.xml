@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="#0F111A"
+    android:padding="8dp">
+
+    <!-- SOL DİKEY MENÜ (SIDEBAR) -->
+    <LinearLayout
+        android:layout_width="60dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@drawable/bg_column_frame"
+        android:gravity="center_horizontal"
+        android:paddingVertical="12dp"
+        android:layout_marginEnd="8dp">
+
+        <ImageButton
+            android:id="@+id/btnSideHome"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_tv_button_selector"
+            android:src="@android:drawable/ic_menu_mylocation"
+            app:tint="#D2A44B"
+            android:focusable="true"
+            android:clickable="true"
+            android:layout_marginBottom="24dp"/>
+    </LinearLayout>
+
+    <!-- SAĞ TARAF: ÜST BAR VE İÇERİK ALANI -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- ÜST BİLGİ VE BUTON ÇUBUĞU -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginBottom="8dp">
+
+            <!-- SOL ÜST: GERİ BUTONU -->
+            <ImageButton
+                android:id="@+id/btnHeaderBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_tv_button_selector"
+                android:src="@android:drawable/ic_menu_revert"
+                app:tint="#D2A44B"
+                android:focusable="true"
+                android:clickable="true" />
+
+            <!-- ORTA: SAAT VE BİLGİ -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00:00:00"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tarih yükleniyor"
+                    android:textColor="#AAAAAA"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- SAĞ ÜST: ARAMA, SIRALAMA, PANEL EKLEME VE AYARLAR -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnSearchContent"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_tv_button_selector"
+                    android:src="@android:drawable/ic_menu_search"
+                    app:tint="#D2A44B"
+                    android:focusable="true"
+                    android:clickable="true" />
+
+                <ImageButton
+                    android:id="@+id/btnSortContent"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_tv_button_selector"
+                    android:src="@android:drawable/ic_menu_sort_by_size"
+                    app:tint="#D2A44B"
+                    android:focusable="true"
+                    android:clickable="true" />
+
+                <ImageButton
+                    android:id="@+id/btnAddPlaylistHeader"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_tv_button_selector"
+                    android:src="@android:drawable/ic_input_add"
+                    app:tint="#D2A44B"
+                    android:focusable="true"
+                    android:clickable="true" />
+
+                <ImageButton
+                    android:id="@+id/btnSettings"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_tv_button_selector"
+                    android:src="@android:drawable/ic_menu_manage"
+                    app:tint="#D2A44B"
+                    android:focusable="true"
+                    android:clickable="true" />
+
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- 2 SÜTUNLU İÇERİK ALANI -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <!-- 1. SÜTUN: KATEGORİLER (Daraltıldı) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.10"
+                android:background="@drawable/bg_column_frame"
+                android:layout_marginEnd="8dp"
+                android:padding="4dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerViewCategories"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:focusable="true"
+                    android:descendantFocusability="afterDescendants"
+                    android:clipToPadding="false" />
+            </LinearLayout>
+
+            <!-- 2. SÜTUN: FİLM AFİŞLERİ (Genişletildi) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_column_frame"
+                android:padding="6dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerViewContents"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:focusable="true"
+                    android:descendantFocusability="afterDescendants"
+                    android:clipToPadding="false" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

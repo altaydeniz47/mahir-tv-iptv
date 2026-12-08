@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Kart seçildiğinde veya odaklanıldığında yanacak parlak mavi renk -->
+    <item android:state_checked="true" android:color="#00E5FF" />
+    <item android:state_selected="true" android:color="#00E5FF" />
+    <item android:state_focused="true" android:color="#00E5FF" />
+    <!-- Normal (seçilmemiş) halindeki sönük çerçeve rengi -->
+    <item android:color="#2A2E3D" />
+</selector>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/bg_dialog_frame"> <!-- 🌟 ÇERÇEVE BURAYA EKLENDİ -->
+
+    <TextView
+        android:id="@+id/txtDialogTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📌 Panel İşlemleri"
+        android:textColor="#00E5FF"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxHeight="450dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/btnOptInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ℹ️ Sunucu ve Üyelik Bilgileri"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:padding="16dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_category_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true" />
+
+            <TextView
+                android:id="@+id/btnOptTransfer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📱 TV'ye Aktar / Başka Cihazla Paylaş"
+                android:textColor="#4CAF50"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:padding="16dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_category_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true" />
+
+            <TextView
+                android:id="@+id/btnOptUpdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔄 Kanalları Şimdi Güncelle"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:padding="16dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_category_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true" />
+
+            <TextView
+                android:id="@+id/btnOptAutoUpdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔄 Otomatik Güncelleme: Kapalı"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:padding="16dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_category_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true" />
+
+            <TextView
+                android:id="@+id/btnOptRename"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="✏️ Paneli Yeniden Adlandır"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:padding="16dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_category_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true" />
+
+            <TextView
+                android:id="@+id/btnOptPin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔒 Ebeveyn Kilidi (Aç / Kapat)"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:padding="16dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_category_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true" />
+
+            <TextView
+                android:id="@+id/btnOptHideVod"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="👁️ Film ve Dizileri Gizle"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:padding="16dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_category_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true" />
+
+            <TextView
+                android:id="@+id/btnOptClearEpg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🧹 EPG (Yayın Akışı) Verilerini Temizle"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:padding="16dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_category_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true" />
+
+            <TextView
+                android:id="@+id/btnOptReset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚠️ Bu Panelin Ayarlarını Sıfırla"
+                android:textColor="#FF9800"
+                android:textSize="14sp"
+                android:padding="16dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_category_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true" />
+
+            <TextView
+                android:id="@+id/btnOptDelete"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🗑️ Paneli Kalıcı Olarak Sil"
+                android:textColor="#FF5252"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_category_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true" />
+
+            <TextView
+                android:id="@+id/btnOptClose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="✔ Menüyü Kapat"
+                android:textColor="#00E5FF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="16dp"
+                android:background="@drawable/bg_category_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
